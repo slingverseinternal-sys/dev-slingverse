@@ -1,0 +1,499 @@
+@import "../styles/tokens.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-background: var(--color-bg-base);
+  --color-foreground: var(--color-text-base);
+  
+  --color-primary-*: initial;
+  --color-neutral-*: initial;
+  --color-accent: var(--color-primary-500);
+  --color-accent-blue: var(--color-info-600);
+  
+  --color-midnight-blue: #1d4ed8;
+  --color-midnight-blue-hover: #1e40af;
+  --color-midnight-blue-active: #1e3a8a;
+  
+  --color-glass: rgba(255, 255, 255, 0.65);
+  --color-glass-border: rgba(15, 30, 91, 0.08);
+
+  /* Tailwind Slate Theme Palette Override to Skin Site text & borders */
+  --color-slate-50: #FCFAF7;
+  --color-slate-100: #0A1931;
+  --color-slate-200: #15305B;
+  --color-slate-300: #334E77;
+  --color-slate-500: #64748B;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0A1931;
+  --color-slate-950: #FFFFFF;
+
+  --text-xs: var(--font-size-xs);
+  --text-sm: var(--font-size-sm);
+  --text-base: var(--font-size-base);
+  --text-lg: var(--font-size-lg);
+  --text-xl: var(--font-size-xl);
+  --text-2xl: var(--font-size-2xl);
+  --text-3xl: var(--font-size-3xl);
+
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-8: var(--space-8);
+  --spacing-10: var(--space-10);
+  --spacing-12: var(--space-12);
+  --spacing-16: var(--space-16);
+  --spacing-20: var(--space-20);
+  --spacing-24: var(--space-24);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-full: var(--radius-full);
+}
+
+@layer base {
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  html, body {
+    overflow-x: clip;
+    width: 100%;
+  }
+
+  body {
+    @apply text-foreground font-sans antialiased selection:bg-accent/20 selection:text-accent;
+    background-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: 1rem;
+    z-index: 3000;
+    transform: translateY(-150%);
+    border-radius: 999px;
+    background: #1d4ed8;
+    color: #ffffff;
+    padding: 0.75rem 1rem;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(10, 25, 49, 0.18);
+    transition: transform 160ms ease-out;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  /* Base Typography Defaults for Elegant Contrast & Readability */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display) !important;
+    color: var(--color-slate-100) !important; /* Deep Celestial Dark Blue */
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  
+  h1 { font-weight: 900; }
+  h2, h3, h4 { font-weight: 800; }
+  h5, h6 { font-weight: 700; }
+
+  p, li {
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    color: var(--color-slate-300); /* Muted Dark Steel Blue */
+  }
+  
+  p, span, li, button, input, textarea, a {
+    font-weight: 500; /* Medium weight base for sharp light-mode legibility */
+  }
+
+  .sub-header-text {
+    color: #666666 !important;
+    font-weight: 500;
+  }
+
+  .form-field-label {
+    color: #475569 !important;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(37, 99, 235, 0.1);
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-glass backdrop-blur-xl border border-glass-border shadow-sm;
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
+  }
+  
+  .bg-glow {
+    filter: blur(80px);
+    opacity: 0.4;
+  }
+  
+  .mask-fade {
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  }
+
+  .glow-border {
+    position: relative;
+    border-radius: inherit;
+  }
+
+  .glow-pulse {
+    animation: glowPulse 8s ease-in-out infinite;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% {
+      opacity: 0.2;
+      transform: scale(1);
+      filter: blur(80px);
+    }
+    50% {
+      opacity: 0.4;
+      transform: scale(1.1);
+      filter: blur(90px);
+    }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .shimmer-text {
+    background: linear-gradient(90deg, #1d4ed8 0%, #0284c7 25%, #1d4ed8 50%, #0284c7 75%, #1d4ed8 100%);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+  }
+
+  .neumorphic-button::after {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300 bg-gradient-to-br from-accent/10 to-transparent rounded-full;
+  }
+    
+  .neumorphic-button:hover::after {
+    @apply opacity-100;
+  }
+}
+
+/* Custom Scrollbar styled for Cream & Blue Theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FCFAF7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.25);
+  border: 1px solid rgba(15, 30, 91, 0.05);
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.05);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.5);
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.2);
+}
+
+@utility animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@utility animate-rock {
+  animation: rock 2s ease-in-out infinite;
+}
+
+@keyframes rock {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(15deg) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Cream & Blue Utility Class Adaptive Mappings */
+.border-white\/10 {
+  border-color: rgba(15, 30, 91, 0.08) !important;
+}
+.border-white\/5 {
+  border-color: rgba(15, 30, 91, 0.04) !important;
+}
+.bg-slate-950\/40 {
+  background-color: rgba(255, 255, 255, 0.65) !important;
+}
+.bg-slate-950\/70 {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+}
+.bg-slate-950\/60 {
+  background-color: rgba(255, 255, 255, 0.75) !important;
+}
+.bg-slate-950\/90 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+.bg-slate-900\/10 {
+  background-color: rgba(37, 99, 235, 0.05) !important;
+}
+.bg-slate-900\/40 {
+  background-color: rgba(255, 255, 255, 0.5) !important;
+}
+.bg-slate-900\/60 {
+  background-color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Magical theme overrides to fix hardcoded white elements on the cream background */
+h1.text-white, h2.text-white, h3.text-white, h4.text-white, h5.text-white, h6.text-white,
+p.text-white, 
+input.text-white, textarea.text-white, select.text-white {
+  color: var(--color-slate-100) !important;
+}
+
+/* Fix for icons and labels on light cards using pure white text */
+.bg-slate-950\/40 .text-white, 
+.bg-slate-950\/60 .text-white, 
+.bg-slate-950\/70 .text-white,
+.bg-slate-900\/40 .text-white,
+.bg-slate-900\/60 .text-white {
+  color: var(--color-slate-100) !important;
+}
+
+/* Make sure text-white/90 and other opacity classes behave correctly in the cream/blue scheme */
+.text-white\/90 {
+  color: rgba(10, 25, 49, 0.9) !important;
+}
+.text-white\/80 {
+  color: rgba(10, 25, 49, 0.8) !important;
+}
+.text-white\/70 {
+  color: rgba(10, 25, 49, 0.7) !important;
+}
+.text-white\/50 {
+  color: rgba(10, 25, 49, 0.5) !important;
+}
+.text-white\/20 {
+  color: rgba(10, 25, 49, 0.2) !important;
+}
+
+/* Ensure buttons with a primary/midnight background retain beautiful high-contrast white text */
+.bg-primary-600 .text-white,
+.bg-midnight-blue .text-white,
+.bg-primary-600 h1, .bg-primary-600 h2, .bg-primary-600 h3, .bg-primary-600 h4,
+.bg-midnight-blue h1, .bg-midnight-blue h2, .bg-midnight-blue h3, .bg-midnight-blue h4 {
+  color: #ffffff !important;
+}
+
+/* Retain high-contrast white for actual button action anchors and forms */
+.neumorphic-button, .bg-midnight-blue, .bg-primary-600 {
+  color: #ffffff !important;
+}
+
+/* Specific high-specificity override to ensure all primary and midnight blue buttons are blue with white text */
+.bg-primary-600,
+button.bg-primary-600,
+a.bg-primary-600,
+.bg-slate-950\/40 .bg-primary-600,
+.bg-slate-950\/60 .bg-primary-600,
+.bg-slate-950\/70 .bg-primary-600,
+.bg-slate-900\/40 .bg-primary-600,
+.bg-slate-900\/60 .bg-primary-600,
+.bg-midnight-blue,
+button.bg-midnight-blue,
+a.bg-midnight-blue,
+.bg-slate-950\/40 .bg-midnight-blue,
+.bg-slate-950\/60 .bg-midnight-blue,
+.bg-slate-950\/70 .bg-midnight-blue,
+.bg-slate-900\/40 .bg-midnight-blue,
+.bg-slate-900\/60 .bg-midnight-blue {
+  background-color: #1d4ed8 !important; /* Force royal blue background */
+  color: #ffffff !important;            /* Force white text */
+}
+
+/* Ensure child text and icon SVGs inside primary and midnight blue buttons inherit white */
+.bg-primary-600 *,
+button.bg-primary-600 *,
+a.bg-primary-600 *,
+.bg-midnight-blue *,
+button.bg-midnight-blue *,
+a.bg-midnight-blue * {
+  color: #ffffff !important;
+}
+
+/* Hover and active states for primary and midnight blue buttons */
+.bg-primary-600:hover,
+button.bg-primary-600:hover,
+a.bg-primary-600:hover,
+.bg-primary-600:active,
+button.bg-primary-600:active,
+a.bg-primary-600:active,
+.bg-midnight-blue:hover,
+button.bg-midnight-blue:hover,
+a.bg-midnight-blue:hover,
+.bg-midnight-blue:active,
+button.bg-midnight-blue:active,
+a.bg-midnight-blue:active {
+  background-color: #1e40af !important; /* Darker blue on hover */
+  color: #ffffff !important;
+}
+
+.bg-primary-600:hover *,
+button.bg-primary-600:hover *,
+a.bg-primary-600:hover *,
+.bg-midnight-blue:hover *,
+button.bg-midnight-blue:hover *,
+a.bg-midnight-blue:hover * {
+  color: #ffffff !important;
+}
+
+/* Custom Blog Prose Typography styles */
+.prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--color-slate-100) !important;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.prose h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-slate-100) !important;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+}
+
+.prose p {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: var(--color-slate-800) !important;
+  margin-bottom: 1.5rem;
+}
+
+.prose ul {
+  list-style-type: disc !important;
+  padding-left: 1.75rem;
+  margin-bottom: 1.75rem;
+  margin-top: 0.5rem;
+}
+
+.prose li {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--color-slate-800) !important;
+  margin-bottom: 0.6rem;
+  padding-left: 0.25rem;
+}
+
+.prose li::marker {
+  color: var(--color-slate-300) !important; /* Muted slate color for bullet list dots */
+}
+
+.prose strong {
+  font-weight: 700;
+  color: var(--color-slate-100) !important;
+}
+
+/* Excerpt quote styles override */
+.prose p.font-semibold {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: var(--color-slate-100) !important;
+  border-left-width: 4px !important;
+  border-left-color: var(--color-accent) !important;
+  padding-left: 1.25rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 2rem;
+  background-color: rgba(37, 99, 235, 0.05) !important;
+}
+
+@keyframes marching-ants { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
+
+@keyframes wave-flag {
+  0% {
+    transform: perspective(400px) rotateY(0deg) skewY(0deg);
+  }
+  25% {
+    transform: perspective(400px) rotateY(12deg) skewY(2deg) scaleY(1.02);
+  }
+  50% {
+    transform: perspective(400px) rotateY(0deg) skewY(0deg);
+  }
+  75% {
+    transform: perspective(400px) rotateY(-12deg) skewY(-2deg) scaleY(0.98);
+  }
+  100% {
+    transform: perspective(400px) rotateY(0deg) skewY(0deg);
+  }
+}
+
+.animate-waving-flag {
+  animation: wave-flag 2.8s ease-in-out infinite;
+  transform-origin: left center;
+  display: inline-flex;
+}
+
+

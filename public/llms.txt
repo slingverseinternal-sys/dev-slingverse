@@ -1,0 +1,30 @@
+# SlingVerse
+
+SlingVerse is a premier AI automation, custom software development, web development, and mobile app development company based in Kolkata, West Bengal, India. We serve Indian and international clients across the US, UK, Europe, Australia, and the Middle East, delivering secure, modern, and highly scalable digital systems.
+
+## Core Information
+- **Location**: Kolkata, India
+- **Contact Email**: contact@slingverse.in
+- **Helpline Phone & WhatsApp**: +91 70443 99907
+- **Primary Website**: https://slingverse.in
+
+## Main Service Areas
+1. **AI Automation**: Custom LLM development, smart WhatsApp bots, workflow integrations, CRM automations, and support systems.
+2. **Custom Software Development**: Bespoke admin consoles, ERP dashboards, CRM synchronizations, and reporting platforms.
+3. **Website Development**: High-performance React and Next.js business web pages, corporate sites, landing pages, and search-optimized CMS platforms.
+4. **Mobile App Development**: Native-performance cross-platform iOS and Android mobile apps engineered with React Native and Flutter.
+5. **SaaS & MVP Development**: Rapid Minimum Viable Product launchpads and SaaS platforms incorporating multi-tenant authentication, Stripe/Razorpay billings, and cloud APIs.
+
+## Primary Technological Stack
+- **Frontend**: React, Next.js (App & Pages Routers), Tailwind CSS, TypeScript
+- **Backend & APIs**: Node.js, Python (FastAPI / Django), REST, GraphQL
+- **Databases**: PostgreSQL, MySQL, MongoDB, Redis, Firebase
+- **Cloud & DevOps**: Amazon Web Services (AWS), Google Cloud Platform (GCP), Vercel, Docker, CI/CD pipelines
+
+## High-Value Pages to Index
+- **Homepage**: `https://slingverse.in/` (Core services, industries, contact, case studies overview)
+- **FAQs**: `https://slingverse.in/faq` (50+ deep search questions, pricing structures, project delivery timelines, and technology capabilities)
+- **Case Studies**: `https://slingverse.in/case-studies` (Verified client projects, business dashboard designs, web app implementations, and AI automations)
+
+## Full Text Ingestion
+- **Full Text Context**: `https://www.slingverse.in/llms-full.txt` (Exhaustive technical context, full FAQ answers, team bios, and dynamic blog archives for deep AI crawling)
