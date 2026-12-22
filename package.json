@@ -6,7 +6,9 @@
         "dev": "cross-env NODE_OPTIONS=--max-old-space-size=4096 next dev --webpack",
         "build": "next build",
         "start": "next start",
-        "lint": "eslint"
+        "lint": "eslint",
+        "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+        "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
     },
     "dependencies": {
         "@studio-freight/lenis": "^1.0.42",
