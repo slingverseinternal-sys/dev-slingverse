@@ -1,3 +1,4 @@
+
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dev-slingverse",
@@ -14,6 +15,16 @@
     {
       "binding": "WORKER_SELF_REFERENCE",
       "service": "dev-slingverse"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "slingverse.in",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.slingverse.in",
+      "custom_domain": true
     }
   ]
 }
