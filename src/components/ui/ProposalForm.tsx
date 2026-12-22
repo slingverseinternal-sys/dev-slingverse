@@ -302,7 +302,7 @@ export const ProposalForm: React.FC<ProposalFormProps> = ({
         // Lead_Status: 'New',
       };
 
-      const response = await fetch('https://formsubmit.co/ajax/subhojitmaji782@gmail.com', {
+      const response = await fetch('https://formsubmit.co/ajax/contact@slingverse.in', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
