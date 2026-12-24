@@ -269,125 +269,233 @@ export const ProposalForm: React.FC<ProposalFormProps> = ({
       _honeypot: '', // empty on normal submit
     };
 
+  //   try {
+  //     // Send all user-entered form values to FormSubmit as simple named fields.
+  //     // FormSubmit emails the file names only; files are not attached by this AJAX JSON request.
+  //     const emailPayload = {
+  //       _subject: `New Website Lead - ${formData.name}`,
+  //       _template: 'table',
+  //       _captcha: 'false',
+
+  //       Full_Name: formData.name,
+  //       Phone_Number: formData.phone,
+  //       Email_Address: formData.email,
+  //       Service_Required: formData.service,
+  //       Budget_Range: formData.budget || 'Not provided',
+  //       Preferred_Contact_Time: formData.contactTime || 'Not provided',
+  //       Message_Requirement: formData.message,
+  //       Attached_Files: attachedFiles.map((file) => file.name).join(', ') || 'No files attached',
+  //       Privacy_Consent: consentGiven ? 'Accepted' : 'Not accepted',
+
+  //       Lead_ID: leadId,
+  //       Submitted_At: submittedAt,
+  //       // Page_URL: trackingData.page_url,
+  //       // Referrer_URL: trackingData.referrer,
+  //       // UTM_Source: trackingData.utm_source,
+  //       // UTM_Medium: trackingData.utm_medium,
+  //       // UTM_Campaign: trackingData.utm_campaign,
+  //       // UTM_Term: trackingData.utm_term,
+  //       // UTM_Content: trackingData.utm_content,
+  //       // Google_Click_ID: trackingData.gclid,
+  //       // User_Agent: trackingData.user_agent,
+  //       // Lead_Source: leadSource,
+  //       // Lead_Status: 'New',
+  //     };
+
+  //     const response = await fetch('https://formsubmit.co/ajax/contact@slingverse.in', {
+  //       method: 'POST',
+  //       headers: {
+  //         'Content-Type': 'application/json',
+  //         Accept: 'application/json',
+  //       },
+  //       body: JSON.stringify(emailPayload),
+  //     });
+
+  //     // Read raw response first so HTML/non-JSON server errors are visible in the console.
+  //     const responseText = await response.text();
+  //     console.log('FormSubmit HTTP Status:', response.status);
+  //     console.log('FormSubmit Raw Response:', responseText);
+
+  //     let data: any;
+  //     try {
+  //       data = JSON.parse(responseText);
+  //     } catch {
+  //       throw new Error(
+  //         `FormSubmit returned a non-JSON response (HTTP ${response.status}). Check the console response.`
+  //       );
+  //     }
+
+  //     const successValue = String(data.success ?? '').toLowerCase();
+  //     if (!response.ok || successValue !== 'true') {
+  //       throw new Error(
+  //         data.message || data.error || `FormSubmit failed with HTTP ${response.status}.`
+  //       );
+  //     }
+
+  //     // 1. dataLayer event on successful form submission
+  //     if (typeof window !== 'undefined') {
+  //       window.dataLayer = window.dataLayer || [];
+  //       window.dataLayer.push({
+  //         event: "lead_form_submitted",
+  //         lead_source: leadSource,
+  //         service_required: formData.service,
+  //       });
+
+  //       // 2. dataLayer event on WhatsApp click/open
+  //       window.dataLayer.push({
+  //         event: "whatsapp_click",
+  //         lead_source: leadSource,
+  //         service_required: formData.service,
+  //       });
+  //     }
+
+  //     // 3. Open WhatsApp redirect
+  //     const whatsappNumber = '917044399907';
+  //     const whatsappBody = `Hi SlingVerse, I have submitted the website form.\n\n` +
+  //       `Name: ${formData.name}\n` +
+  //       `Phone: ${formData.phone}\n` +
+  //       `Service Required: ${formData.service}\n` +
+  //       `Requirement: ${formData.message}`;
+
+  //     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappBody)}`;
+
+  //     if (typeof window !== 'undefined') {
+  //       window.open(whatsappUrl, '_blank');
+  //     }
+
+  //     setIsSubmitted(true);
+  //     setFormData({
+  //       name: '',
+  //       phone: '',
+  //       email: '',
+  //       service: '',
+  //       message: '',
+  //       budget: '',
+  //       contactTime: '',
+  //     });
+  //     setAttachedFiles([]);
+  //     setCurrentStep(1);
+
+  //     setTimeout(() => {
+  //       setIsSubmitted(false);
+  //       router.push('/thank-you');
+  //     }, 1500);
+
+  //   } catch (err: any) {
+  //     console.error('Frontend Lead Capture Error:', err);
+  //     setSubmitError(err.message || 'Form submission failed. Please try again.');
+  //   } finally {
+  //     setIsSubmitting(false);
+  //   }
+  // };
+
+    //this is the code for taking time less......................................................
+
     try {
-      // Send all user-entered form values to FormSubmit as simple named fields.
-      // FormSubmit emails the file names only; files are not attached by this AJAX JSON request.
-      const emailPayload = {
-        _subject: `New Website Lead - ${formData.name}`,
-        _template: 'table',
-        _captcha: 'false',
+  const emailPayload = {
+    _subject: `New Website Lead - ${formData.name}`,
+    _template: "table",
+    _captcha: "false",
 
-        Full_Name: formData.name,
-        Phone_Number: formData.phone,
-        Email_Address: formData.email,
-        Service_Required: formData.service,
-        Budget_Range: formData.budget || 'Not provided',
-        Preferred_Contact_Time: formData.contactTime || 'Not provided',
-        Message_Requirement: formData.message,
-        Attached_Files: attachedFiles.map((file) => file.name).join(', ') || 'No files attached',
-        Privacy_Consent: consentGiven ? 'Accepted' : 'Not accepted',
+    Full_Name: formData.name,
+    Phone_Number: formData.phone,
+    Email_Address: formData.email,
+    Service_Required: formData.service,
+    Budget_Range: formData.budget || "Not provided",
+    Preferred_Contact_Time: formData.contactTime || "Not provided",
+    Message_Requirement: formData.message,
 
-        Lead_ID: leadId,
-        Submitted_At: submittedAt,
-        // Page_URL: trackingData.page_url,
-        // Referrer_URL: trackingData.referrer,
-        // UTM_Source: trackingData.utm_source,
-        // UTM_Medium: trackingData.utm_medium,
-        // UTM_Campaign: trackingData.utm_campaign,
-        // UTM_Term: trackingData.utm_term,
-        // UTM_Content: trackingData.utm_content,
-        // Google_Click_ID: trackingData.gclid,
-        // User_Agent: trackingData.user_agent,
-        // Lead_Source: leadSource,
-        // Lead_Status: 'New',
-      };
+    Attached_Files:
+      attachedFiles.map((file) => file.name).join(", ") ||
+      "No files attached",
 
-      const response = await fetch('https://formsubmit.co/ajax/contact@slingverse.in', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(emailPayload),
-      });
+    Privacy_Consent: consentGiven ? "Accepted" : "Not accepted",
 
-      // Read raw response first so HTML/non-JSON server errors are visible in the console.
-      const responseText = await response.text();
-      console.log('FormSubmit HTTP Status:', response.status);
-      console.log('FormSubmit Raw Response:', responseText);
-
-      let data: any;
-      try {
-        data = JSON.parse(responseText);
-      } catch {
-        throw new Error(
-          `FormSubmit returned a non-JSON response (HTTP ${response.status}). Check the console response.`
-        );
-      }
-
-      const successValue = String(data.success ?? '').toLowerCase();
-      if (!response.ok || successValue !== 'true') {
-        throw new Error(
-          data.message || data.error || `FormSubmit failed with HTTP ${response.status}.`
-        );
-      }
-
-      // 1. dataLayer event on successful form submission
-      if (typeof window !== 'undefined') {
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
-          event: "lead_form_submitted",
-          lead_source: leadSource,
-          service_required: formData.service,
-        });
-
-        // 2. dataLayer event on WhatsApp click/open
-        window.dataLayer.push({
-          event: "whatsapp_click",
-          lead_source: leadSource,
-          service_required: formData.service,
-        });
-      }
-
-      // 3. Open WhatsApp redirect
-      const whatsappNumber = '917044399907';
-      const whatsappBody = `Hi SlingVerse, I have submitted the website form.\n\n` +
-        `Name: ${formData.name}\n` +
-        `Phone: ${formData.phone}\n` +
-        `Service Required: ${formData.service}\n` +
-        `Requirement: ${formData.message}`;
-
-      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappBody)}`;
-
-      if (typeof window !== 'undefined') {
-        window.open(whatsappUrl, '_blank');
-      }
-
-      setIsSubmitted(true);
-      setFormData({
-        name: '',
-        phone: '',
-        email: '',
-        service: '',
-        message: '',
-        budget: '',
-        contactTime: '',
-      });
-      setAttachedFiles([]);
-      setCurrentStep(1);
-
-      setTimeout(() => {
-        setIsSubmitted(false);
-        router.push('/thank-you');
-      }, 1500);
-
-    } catch (err: any) {
-      console.error('Frontend Lead Capture Error:', err);
-      setSubmitError(err.message || 'Form submission failed. Please try again.');
-    } finally {
-      setIsSubmitting(false);
-    }
+    Lead_ID: leadId,
+    Submitted_At: submittedAt,
   };
+
+  const response = await fetch(
+    "https://formsubmit.co/ajax/contact@slingverse.in",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(emailPayload),
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error("Unable to submit form. Please try again.");
+  }
+
+  const data = await response.json();
+
+  if (String(data.success).toLowerCase() !== "true") {
+    throw new Error(
+      data.message || "Form submission failed. Please try again."
+    );
+  }
+
+  // Track successful submission
+  window.dataLayer = window.dataLayer || [];
+
+  window.dataLayer.push({
+    event: "lead_form_submitted",
+    lead_source: leadSource,
+    service_required: formData.service,
+  });
+
+  // Prepare WhatsApp redirect
+  const whatsappNumber = "917044399907";
+
+  const whatsappBody =
+    `Hi SlingVerse, I have submitted the website form.\n\n` +
+    `Name: ${formData.name}\n` +
+    `Phone: ${formData.phone}\n` +
+    `Service Required: ${formData.service}\n` +
+    `Requirement: ${formData.message}`;
+
+  const whatsappUrl =
+    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+      whatsappBody
+    )}`;
+
+  window.open(whatsappUrl, "_blank");
+
+  setIsSubmitted(true);
+
+  setFormData({
+    name: "",
+    phone: "",
+    email: "",
+    service: "",
+    message: "",
+    budget: "",
+    contactTime: "",
+  });
+
+  setAttachedFiles([]);
+  setCurrentStep(1);
+
+  setTimeout(() => {
+    setIsSubmitted(false);
+    router.push("/thank-you");
+  }, 1500);
+
+} catch (err: any) {
+  console.error("Frontend Lead Capture Error:", err);
+
+  setSubmitError(
+    err.message || "Form submission failed. Please try again."
+  );
+
+} finally {
+  setIsSubmitting(false);
+}
+    //this is the code for taking time less
 
 
   const handleDragOver = (e: React.DragEvent) => {
