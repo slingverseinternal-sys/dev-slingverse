@@ -812,20 +812,20 @@ export const ProposalForm: React.FC<ProposalFormProps> = ({
                     >
                       Message / Requirement *
                     </label>
-                    <span className={`text-[10px] font-semibold transition-colors ${countWords(formData.message) >= 30 ? 'text-emerald-400' : 'text-slate-400'}`}>
-                      {countWords(formData.message)} / 30 words min
+                    <span className={`text-[10px] font-semibold transition-colors ${countWords(formData.message) >= 15 ? 'text-emerald-400' : 'text-slate-400'}`}>
+                      {countWords(formData.message)} / 15 words min
                     </span>
                   </div>
                   <textarea
                     id={`${id}-message`}
-                    placeholder={variant === 'compact' ? "Tell us about your requirements (minimum 30 words)..." : "Tell us about your project requirements in detail (minimum 30 words)..."}
+                    placeholder={variant === 'compact' ? "Tell us about your requirements (minimum 15 words)..." : "Tell us about your project requirements in detail (minimum 15 words)..."}
                     required
                     rows={textareaRows}
                     value={formData.message}
                     onChange={(e) => {
                       const val = e.target.value;
                       setFormData({ ...formData, message: val });
-                      if (errors.message && countWords(val) >= 30) {
+                      if (errors.message && countWords(val) >= 15) {
                         setErrors((prev) => ({ ...prev, message: '' }));
                       }
                     }}
