@@ -494,7 +494,7 @@ export const ProposalForm: React.FC<ProposalFormProps> = ({
 
 } finally {
   setIsSubmitting(false);
-}
+};
     //this is the code for taking time less
 
 
