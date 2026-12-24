@@ -168,8 +168,8 @@ export const ProposalForm: React.FC<ProposalFormProps> = ({
     const wordCount = countWords(formData.message);
     if (!formData.message.trim()) {
       messageError = 'Message / Requirement is required.';
-    } else if (wordCount < 30) {
-      messageError = `Message / Requirement must be at least 30 words (currently ${wordCount} word${wordCount === 1 ? '' : 's'}).`;
+    } else if (wordCount < 15) {
+      messageError = `Message / Requirement must be at least 15 words (currently ${wordCount} word${wordCount === 1 ? '' : 's'}).`;
     }
 
     if (!consentGiven) {
